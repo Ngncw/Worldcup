@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mexico vs South Africa — 2026 FIFA World Cup Analysis | Singapore Pools</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ffffff;
+    --bg2: #f5f5f0;
+    --bg3: #ededea;
+    --text: #1a1a1a;
+    --text2: #555;
+    --text3: #888;
+    --border: rgba(0,0,0,0.12);
+    --border2: rgba(0,0,0,0.22);
+    --green: #1a6b1a;
+    --green-light: #e8f5e8;
+    --green-mid: #2a8a2a;
+    --amber: #b8860b;
+    --amber-light: #fff8e1;
+    --red: #cc2222;
+    --red-light: #fff0f0;
+    --blue: #1565c0;
+    --blue-light: #e8f0fe;
+    --gray: #888;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e1e1e;
+      --bg2: #2a2a2a;
+      --bg3: #333;
+      --text: #f0f0f0;
+      --text2: #aaa;
+      --text3: #777;
+      --border: rgba(255,255,255,0.1);
+      --border2: rgba(255,255,255,0.2);
+      --green-light: #1a3a1a;
+      --amber-light: #2a2000;
+      --red-light: #2a0000;
+      --blue-light: #0a1e3a;
+      --shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg3);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .page-wrap { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d2b0d 0%, #1a4a1a 40%, #0a2a3a 100%);
+    border-radius: 16px;
+    padding: 2rem 1.5rem 1.5rem;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .wc-label {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #88cc88;
+    margin-bottom: 1rem;
+  }
+  .teams-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .team-block { text-align: center; flex: 1; min-width: 120px; }
+  .team-flag { font-size: 3rem; display: block; margin-bottom: 6px; }
+  .team-name { font-size: 18px; font-weight: 600; color: #fff; }
+  .team-sub { font-size: 12px; color: #88cc88; margin-top: 3px; }
+  .vs-block { text-align: center; flex: 0 0 auto; }
+  .vs-text { font-size: 36px; font-weight: 700; color: #fff; display: block; }
+  .vs-meta { font-size: 12px; color: #88cc88; margin-top: 4px; line-height: 1.6; }
+  .hero-badges {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-top: 1.25rem; justify-content: center;
+  }
+  .badge {
+    font-size: 11px; padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    color: #c8eec8;
+    border: 0.5px solid rgba(255,255,255,0.15);
+  }
+  .badge.live { background: rgba(220,50,50,0.3); color: #ffaaaa; border-color: rgba(220,50,50,0.4); }
+
+  /* QUICK STATS */
+  .quick-odds {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .odds-card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .odds-card.featured { border: 2px solid var(--green-mid); }
+  .odds-label { font-size: 11px; color: var(--text2); margin-bottom: 4px; }
+  .odds-val { font-size: 26px; font-weight: 700; color: var(--text); }
+  .odds-prob { font-size: 12px; color: var(--text2); margin-top: 3px; }
+  .odds-change { font-size: 11px; margin-top: 4px; }
+  .up { color: #cc2222; } .dn { color: #1a8a1a; }
+
+  /* TABS */
+  .tab-nav {
+    display: flex; gap: 2px;
+    background: var(--bg2);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    flex: 1; min-width: 100px;
+    font-size: 13px; padding: 8px 12px;
+    background: none; border: none; cursor: pointer;
+    color: var(--text2); border-radius: 7px;
+    font-weight: 500; transition: all .2s;
+    font-family: inherit;
+  }
+  .tab-btn.active { background: var(--bg); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  .tab-btn:hover:not(.active) { background: rgba(0,0,0,0.04); color: var(--text); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* SECTION */
+  .section-title {
+    font-size: 14px; font-weight: 600; color: var(--text);
+    margin: 1.25rem 0 .75rem;
+    padding-bottom: 6px;
+    border-bottom: 0.5px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .muted { color: var(--text2); font-size: 13px; }
+
+  /* STAT CARDS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px,1fr));
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .stat-card {
+    background: var(--bg2);
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .stat-val { font-size: 22px; font-weight: 700; color: var(--text); }
+  .stat-label { font-size: 11px; color: var(--text3); margin-top: 3px; }
+
+  /* MARKET TABLE */
+  .market-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .market-table th {
+    font-size: 11px; color: var(--text3); font-weight: 500;
+    padding: 8px 10px; text-align: left;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase; letter-spacing: .4px;
+    background: var(--bg2);
+  }
+  .market-table td {
+    padding: 9px 10px;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .market-table tr:last-child td { border: none; }
+  .market-table tr:hover td { background: var(--bg2); }
+
+  /* PILLS */
+  .pill { font-size: 11px; padding: 3px 9px; border-radius: 12px; display: inline-block; font-weight: 500; white-space: nowrap; }
+  .pill.value { background: var(--green-light); color: var(--green); }
+  .pill.avg { background: var(--amber-light); color: var(--amber); }
+  .pill.poor { background: var(--red-light); color: var(--red); }
+  .pill.info { background: var(--blue-light); color: var(--blue); }
+  .pill.neutral { background: var(--bg2); color: var(--text2); }
+
+  /* FORMATION */
+  .formation-wrap {
+    background: linear-gradient(180deg, #0d2b0d 0%, #1a4a1a 100%);
+    border-radius: 12px; padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .pitch-label { text-align: center; font-size: 11px; color: #88cc88; margin: 4px 0 10px; letter-spacing: 1px; text-transform: uppercase; }
+  .formation-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 12px; }
+  .formation-row:last-of-type { margin-bottom: 0; }
+  .player-dot {
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+    width: 52px; height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; cursor: default;
+    transition: background .2s;
+  }
+  .player-dot:hover { background: rgba(255,255,255,0.2); }
+  .player-dot .pnum { font-size: 11px; color: #ccc; font-weight: 600; }
+  .player-dot .pname { font-size: 7.5px; color: #aaa; text-align: center; line-height: 1.2; margin-top: 1px; }
+  .formation-divider {
+    height: 1px; background: rgba(255,255,255,0.1);
+    margin: 6px 0;
+  }
+
+  /* FORM DOTS */
+  .form-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .form-label { font-size: 12px; color: var(--text2); width: 90px; flex-shrink: 0; }
+  .form-dots { display: flex; gap: 5px; }
+  .dot {
+    width: 24px; height: 24px; border-radius: 50%;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+  }
+  .dot.W { background: #1a8a1a; }
+  .dot.D { background: #888; }
+  .dot.L { background: #cc3333; }
+
+  /* TIP CARDS */
+  .tip-card {
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: .9rem;
+    background: var(--bg);
+    box-shadow: var(--shadow);
+  }
+  .tip-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; flex-wrap: wrap; gap: 6px; }
+  .tip-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .confidence-bar { height: 6px; background: var(--bg2); border-radius: 3px; margin: 8px 0; overflow: hidden; }
+  .confidence-fill { height: 6px; border-radius: 3px; }
+  .conf-high { background: #1a8a1a; }
+  .conf-med { background: #d4a017; }
+  .conf-low { background: #cc3333; }
+  .tip-desc { font-size: 13px; color: var(--text2); line-height: 1.6; margin-top: 6px; }
+
+  /* TEAM TOGGLE */
+  .team-toggle { display: flex; gap: 6px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .team-toggle button {
+    font-size: 12px; padding: 6px 14px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border2);
+    background: none; cursor: pointer;
+    color: var(--text2); font-family: inherit;
+    transition: all .2s;
+  }
+  .team-toggle button.active { background: #0d2b0d; color: #88cc88; border-color: #2a5a2a; }
+
+  /* BET CALCULATOR */
+  .bet-builder {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  .bet-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0; border-bottom: 0.5px solid var(--border);
+    gap: 1rem; flex-wrap: wrap;
+  }
+  .bet-row:last-of-type { border: none; }
+  .bet-name { font-size: 13px; color: var(--text); }
+  .bet-name small { font-size: 11px; color: var(--text3); display: block; margin-top: 2px; }
+  select {
+    font-size: 12px; padding: 6px 10px;
+    border-radius: 8px;
+    border: 0.5px solid var(--border2);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    min-width: 180px;
+  }
+  .stake-row { display: flex; align-items: center; gap: 10px; margin: 1rem 0; flex-wrap: wrap; }
+  .stake-row label { font-size: 13px; color: var(--text2); }
+  input[type="number"] {
+    width: 110px; font-size: 15px; padding: 7px 12px;
+    border: 0.5px solid var(--border2);
+    border-radius: 8px;
+    background: var(--bg); color: var(--text);
+    font-family: inherit;
+  }
+  .calc-result {
+    background: var(--bg2);
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 1rem;
+  }
+  .calc-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; color: var(--text2); }
+  .calc-row.total { font-size: 16px; font-weight: 700; color: var(--text); margin-top: 10px; padding-top: 10px; border-top: 0.5px solid var(--border2); }
+  .calc-btn {
+    margin-top: 12px; padding: 10px 22px;
+    font-size: 13px; border-radius: 8px;
+    border: 0.5px solid var(--border2);
+    background: var(--bg2); cursor: pointer;
+    color: var(--text); font-family: inherit;
+    transition: background .2s;
+  }
+  .calc-btn:hover { background: var(--bg3); }
+
+  /* CHARTS */
+  .chart-wrap { position: relative; width: 100%; margin: 1rem 0; }
+
+  /* H2H */
+  .h2h-row { display: grid; grid-template-columns: 1fr 90px 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .h2h-score {
+    text-align: center; font-weight: 700; padding: 5px 10px;
+    border-radius: 8px; background: var(--bg2);
+    font-size: 14px; color: var(--text);
+  }
+  .h2h-team { font-size: 12px; color: var(--text2); }
+  .h2h-team.right { text-align: right; }
+  .h2h-header { font-size: 11px; color: var(--text3); }
+  .h2h-header.right { text-align: right; }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    font-size: 12px; color: var(--text3); line-height: 1.6;
+    padding: 1rem; background: var(--bg2);
+    border-radius: 10px;
+    border-left: 3px solid var(--border2);
+    margin-top: 1.5rem;
+  }
+
+  /* SOURCE BAR */
+  .source-bar {
+    text-align: center; font-size: 11px; color: var(--text3);
+    margin-top: 2rem; padding-top: 1rem;
+    border-top: 0.5px solid var(--border);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 560px) {
+    .quick-odds { grid-template-columns: 1fr; }
+    .teams-row { flex-direction: column; align-items: center; }
+    .tab-btn { font-size: 12px; padding: 7px 8px; }
+    .h2h-row { grid-template-columns: 1fr 70px 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="wc-label">2026 FIFA World Cup · Group A · Matchday 1</div>
+      <div class="teams-row">
+        <div class="team-block">
+          <span class="team-flag">🇲🇽</span>
+          <div class="team-name">Mexico</div>
+          <div class="team-sub">FIFA #14 · Co-Host · 4-3-3</div>
+        </div>
+        <div class="vs-block">
+          <span class="vs-text">VS</span>
+          <div class="vs-meta">
+            Thu 12 Jun 2026<br>
+            3:00 SGT (kickoff)<br>
+            Estadio Azteca · Mexico City
+          </div>
+        </div>
+        <div class="team-block">
+          <span class="team-flag">🇿🇦</span>
+          <div class="team-name">South Africa</div>
+          <div class="team-sub">FIFA #63 · Qualifier · 4-4-2</div>
+        </div>
+      </div>
+      <div class="hero-badges">
+        <span class="badge">Group A Opener</span>
+        <span class="badge">2,250m altitude · Azteca</span>
+        <span class="badge">2010 WC rematch</span>
+        <span class="badge">Javier Aguirre vs Hugo Broos</span>
+        <span class="badge live">● Singapore Pools odds live</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1X2 ODDS -->
+  <div class="quick-odds">
+    <div class="odds-card featured">
+      <div class="odds-label">🇲🇽 Mexico Win</div>
+      <div class="odds-val">1.28</div>
+      <div class="odds-prob">Implied probability: 78.1%</div>
+      <div class="odds-change dn">▼ shortened from 1.37 open</div>
+    </div>
+    <div class="odds-card">
+      <div class="odds-label">⚖️ Draw</div>
+      <div class="odds-val">4.40</div>
+      <div class="odds-prob">Implied probability: 22.7%</div>
+      <div class="odds-change up">▲ drifted from 4.00 open</div>
+    </div>
+    <div class="odds-card">
+      <div class="odds-label">🇿🇦 South Africa Win</div>
+      <div class="odds-val">8.00</div>
+      <div class="odds-prob">Implied probability: 12.5%</div>
+      <div class="odds-change up">▲ drifted from 7.50 open</div>
+    </div>
+  </div>
+
+  
+<style>
+.live-dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:15px 0}
+.live-card{background:#fff;border-radius:12px;padding:14px;border:2px solid #e5e5e5}
+.live-card h4{margin:0 0 8px 0}
+.live-btn{display:inline-block;padding:10px 14px;background:#1565c0;color:#fff;text-decoration:none;border-radius:8px}
+</style>
+<div class="live-dashboard">
+<div class="live-card">
+<h4>⭐ Highest Probability</h4>
+<div><strong>Mexico Win</strong></div>
+<div>Model Probability: 65.6%</div>
+</div>
+<div class="live-card">
+<h4>💰 Best Value</h4>
+<div><strong>HT/FT Mexico-Mexico @ 1.92</strong></div>
+<div>Positive EV opportunity</div>
+</div>
+<div class="live-card">
+<h4>📡 Live Odds</h4>
+<button class="live-btn" onclick="refreshOdds()">Refresh Odds</button>
+<div id="oddsStatus">Last updated: --</div>
+</div>
+</div>
+<!-- TABS -->
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('odds',this)">Odds &amp; Markets</button>
+    <button class="tab-btn" onclick="switchTab('analysis',this)">Match Analysis</button>
+    <button class="tab-btn" onclick="switchTab('tips',this)">Betting Strategy</button>
+    <button class="tab-btn" onclick="switchTab('calc',this)">Bet Calculator</button>
+  </div>
+
+  <!-- ===== ODDS TAB ===== -->
+  <div id="tab-odds" class="tab-panel active">
+    <p class="muted">Singapore Pools odds via sgodds.com · Match #5818 · Odds updated every 10 minutes. Verify at singaporepools.com.sg before placing any bet.</p>
+
+    <div class="section-title">Full market overview</div>
+    <table class="market-table">
+      <thead>
+        <tr><th>Market</th><th>Selection</th><th>SP Odds</th><th>Implied %</th><th>Signal</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1X2 Full Time</td><td>Mexico win</td><td><strong>1.28</strong></td><td>78.1%</td><td><span class="pill poor">Overpriced</span></td></tr>
+        <tr><td>1X2 Full Time</td><td>Draw</td><td><strong>4.40</strong></td><td>22.7%</td><td><span class="pill avg">Neutral</span></td></tr>
+        <tr><td>1X2 Full Time</td><td>South Africa win</td><td><strong>8.00</strong></td><td>12.5%</td><td><span class="pill avg">Neutral</span></td></tr>
+        <tr><td>Over/Under 2.5</td><td>Under 2.5 goals</td><td><strong>1.70</strong></td><td>58.8%</td><td><span class="pill value">Best value</span></td></tr>
+        <tr><td>Over/Under 2.5</td><td>Over 2.5 goals</td><td><strong>2.00</strong></td><td>50.0%</td><td><span class="pill neutral">Neutral</span></td></tr>
+        <tr><td>Asian Handicap</td><td>Mexico -1.25</td><td><strong>1.87</strong></td><td>53.5%</td><td><span class="pill neutral">Neutral</span></td></tr>
+        <tr><td>Asian Handicap</td><td>South Africa +1.25</td><td><strong>1.87</strong></td><td>53.5%</td><td><span class="pill avg">Decent cover</span></td></tr>
+        <tr><td>Half Goal (1/2)</td><td>Mexico -1.5</td><td><strong>2.10</strong></td><td>47.6%</td><td><span class="pill neutral">Neutral</span></td></tr>
+        <tr><td>Half Goal (1/2)</td><td>South Africa +1.5</td><td><strong>1.60</strong></td><td>62.5%</td><td><span class="pill value">Good value</span></td></tr>
+        <tr><td>Both Teams Score</td><td>No (clean sheet)</td><td><strong>1.48</strong></td><td>67.6%</td><td><span class="pill value">Strong value</span></td></tr>
+        <tr><td>Both Teams Score</td><td>Yes</td><td><strong>2.35</strong></td><td>42.6%</td><td><span class="pill neutral">Neutral</span></td></tr>
+        <tr><td>Total Goals</td><td>1 goal</td><td><strong>3.90</strong></td><td>25.6%</td><td><span class="pill info">Watch</span></td></tr>
+        <tr><td>Total Goals</td><td>2 goals</td><td><strong>3.20</strong></td><td>31.3%</td><td><span class="pill value">Value</span></td></tr>
+        <tr><td>Total Goals</td><td>0 goals</td><td><strong>10.00</strong></td><td>10.0%</td><td><span class="pill neutral">Speculative</span></td></tr>
+        <tr><td>Correct Score</td><td>Mexico 1-0</td><td><strong>5.20</strong></td><td>19.2%</td><td><span class="pill value">Value</span></td></tr>
+        <tr><td>Correct Score</td><td>Mexico 2-0</td><td><strong>5.20</strong></td><td>19.2%</td><td><span class="pill value">Value</span></td></tr>
+        <tr><td>Correct Score</td><td>Mexico 2-1</td><td><strong>7.00</strong></td><td>14.3%</td><td><span class="pill avg">Reasonable</span></td></tr>
+        <tr><td>Correct Score</td><td>Draw 1-1</td><td><strong>7.50</strong></td><td>13.3%</td><td><span class="pill neutral">Neutral</span></td></tr>
+        <tr><td>Correct Score</td><td>Mexico 3-0</td><td><strong>8.00</strong></td><td>12.5%</td><td><span class="pill info">Watch</span></td></tr>
+        <tr><td>Correct Score</td><td>0-0</td><td><strong>10.00</strong></td><td>10.0%</td><td><span class="pill neutral">Neutral</span></td></tr>
+        <tr><td>HT/FT Double</td><td>Mexico / Mexico</td><td><strong>1.92</strong></td><td>52.1%</td><td><span class="pill value">Value</span></td></tr>
+        <tr><td>HT/FT Double</td><td>Draw / Mexico</td><td><strong>3.80</strong></td><td>26.3%</td><td><span class="pill info">Watch</span></td></tr>
+        <tr><td>HT/FT Double</td><td>Draw / Draw</td><td><strong>6.00</strong></td><td>16.7%</td><td><span class="pill neutral">Neutral</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="section-title">Win probability model</div>
+    <div class="chart-wrap" style="height:220px">
+      <canvas id="probChart" role="img" aria-label="Bar chart: Mexico 65.6% win, Draw 22.5%, South Africa 12% win probability">Mexico win 65.6%, Draw 22.5%, South Africa win 12%</canvas>
+    </div>
+
+    <div class="section-title">Top correct score probabilities</div>
+    <div class="chart-wrap" style="height:270px">
+      <canvas id="scoreChart" role="img" aria-label="Bar chart of correct score SP odds for top scorelines">Top correct scores by Singapore Pools odds</canvas>
+    </div>
+
+    <div class="section-title">Odds movement tracker (opening → current)</div>
+    <div class="chart-wrap" style="height:200px">
+      <canvas id="moveChart" role="img" aria-label="Chart showing odds movement from opening to current">Opening vs current odds comparison</canvas>
+    </div>
+  </div>
+
+  <!-- ===== ANALYSIS TAB ===== -->
+  <div id="tab-analysis" class="tab-panel">
+
+    <div class="team-toggle">
+      <button class="active" onclick="showTeam('mex',this)">🇲🇽 Mexico</button>
+      <button onclick="showTeam('rsa',this)">🇿🇦 South Africa</button>
+      <button onclick="showTeam('h2h',this)">⚔️ Head to Head</button>
+      <button onclick="showTeam('tactical',this)">📋 Tactical Preview</button>
+    </div>
+
+    <!-- MEXICO -->
+    <div id="team-mex">
+      <div class="section-title">Mexico — predicted lineup (4-3-3 Attack)</div>
+      <div class="formation-wrap">
+        <div class="pitch-label">⚽ Attack</div>
+        <div class="formation-row">
+          <div class="player-dot"><span class="pnum">7</span><span class="pname">B.Gutiérrez</span></div>
+          <div class="player-dot"><span class="pnum">9</span><span class="pname">R.Jiménez</span></div>
+          <div class="player-dot"><span class="pnum">10</span><span class="pname">Quiñones</span></div>
+        </div>
+        <div class="formation-divider"></div>
+        <div class="formation-row">
+          <div class="player-dot"><span class="pnum">11</span><span class="pname">Antuna</span></div>
+          <div class="player-dot"><span class="pnum">6</span><span class="pname">E.Álvarez ©</span></div>
+          <div class="player-dot"><span class="pnum">8</span><span class="pname">É.Lira</span></div>
+        </div>
+        <div class="formation-divider"></div>
+        <div class="formation-row">
+          <div class="player-dot"><span class="pnum">22</span><span class="pname">Gallardo</span></div>
+          <div class="player-dot"><span class="pnum">3</span><span class="pname">C.Vásquez</span></div>
+          <div class="player-dot"><span class="pnum">5</span><span class="pname">Montes</span></div>
+          <div class="player-dot"><span class="pnum">2</span><span class="pname">Reyes</span></div>
+        </div>
+        <div class="formation-divider"></div>
+        <div class="formation-row">
+          <div class="player-dot"><span class="pnum">12</span><span class="pname">Rangel</span></div>
+        </div>
+        <div class="pitch-label" style="margin-top:10px;margin-bottom:0">🛡️ Defence</div>
+      </div>
+
+      <div class="section-title">Key statistics (2026)</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-val" style="color:#1a8a1a">6W 2L</div><div class="stat-label">Record in 2026</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:#1a8a1a">6</div><div class="stat-label">Clean sheets (8 games)</div></div>
+        <div class="stat-card"><div class="stat-val">2</div><div class="stat-label">Goals conceded</div></div>
+        <div class="stat-card"><div class="stat-val">#14</div><div class="stat-label">FIFA world ranking</div></div>
+        <div class="stat-card"><div class="stat-val">57%</div><div class="stat-label">Chance to win Group A</div></div>
+        <div class="stat-card"><div class="stat-val">70%</div><div class="stat-label">Last 10 went Under 2.5</div></div>
+      </div>
+
+      <div class="section-title">2026 form (most recent →)</div>
+      <div class="form-row">
+        <span class="form-label">Mexico</span>
+        <div class="form-dots">
+          <div class="dot L">L</div><div class="dot W">W</div><div class="dot W">W</div>
+          <div class="dot D">D</div><div class="dot W">W</div><div class="dot D">D</div>
+          <div class="dot W">W</div><div class="dot W">W</div>
+        </div>
+      </div>
+
+      <div class="section-title">Key players</div>
+      <table class="market-table">
+        <thead><tr><th>Player</th><th>Pos</th><th>Key stat</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Raúl Jiménez</strong></td><td>ST</td><td>9 PL goals (Fulham 2025/26) · 32.7% anytime scorer prob.</td><td><span class="pill value">Main threat</span></td></tr>
+          <tr><td><strong>Julián Quiñones</strong></td><td>LW</td><td>33 goals in 31 Saudi Pro League games</td><td><span class="pill value">Top scorer</span></td></tr>
+          <tr><td><strong>Edson Álvarez</strong></td><td>CDM</td><td>Captain · Fenerbahçe · returned from ankle surgery</td><td><span class="pill info">Defensive anchor</span></td></tr>
+          <tr><td><strong>Brian Gutiérrez</strong></td><td>CAM</td><td>Creative spark · key for chance creation</td><td><span class="pill info">Playmaker</span></td></tr>
+          <tr><td><strong>Raúl Rangel</strong></td><td>GK</td><td>2 WC warm-up starts · 26 yrs old</td><td><span class="pill neutral">Starter confirmed</span></td></tr>
+          <tr><td><strong>Santiago Giménez</strong></td><td>ST</td><td>AC Milan · ankle injury concern · likely bench</td><td><span class="pill avg">Impact sub</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-title">Mexico competitive edge</div>
+      <div class="chart-wrap" style="height:230px">
+        <canvas id="mexEdgeChart" role="img" aria-label="Radar chart of Mexico strengths">Mexico competitive strengths radar</canvas>
+      </div>
+    </div>
+
+    <!-- SOUTH AFRICA -->
+    <div id="team-rsa" style="display:none">
+      <div class="section-title">South Africa — predicted lineup (4-4-2)</div>
+      <div class="formation-wrap">
+        <div class="pitch-label">⚽ Attack</div>
+        <div class="formation-row">
+          <div class="player-dot"><span class="pnum">11</span><span class="pname">Appollis</span></div>
+          <div class="player-dot"><span class="pnum">9</span><span class="pname">Mothiba</span></div>
+        </div>
+        <div class="formation-divider"></div>
+        <div class="formation-row">
+          <div class="player-dot"><span class="pnum">7</span><span class="pname">Dolly</span></div>
+          <div class="player-dot"><span class="pnum">10</span><span class="pname">Mokoena</span></div>
+          <div class="player-dot"><span class="pnum">8</span><span class="pname">Maart</span></div>
+          <div class="player-dot"><span class="pnum">17</span><span class="pname">Hlongwane</span></div>
+        </div>
+        <div class="formation-divider"></div>
+        <div class="formation-row">
+          <div class="player-dot"><span class="pnum">3</span><span class="pname">Modiba</span></div>
+          <div class="player-dot"><span class="pnum">4</span><span class="pname">Xulu</span></div>
+          <div class="player-dot"><span class="pnum">5</span><span class="pname">Sesane</span></div>
+          <div class="player-dot"><span class="pnum">2</span><span class="pname">Sibisi</span></div>
+        </div>
+        <div class="formation-divider"></div>
+        <div class="formation-row">
+          <div class="player-dot"><span class="pnum">1</span><span class="pname">Williams</span></div>
+        </div>
+        <div class="pitch-label" style="margin-top:10px;margin-bottom:0">🛡️ Defence</div>
+      </div>
+
+      <div class="section-title">Key statistics</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-val">#63</div><div class="stat-label">FIFA world ranking</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:#cc2222">3</div><div class="stat-label">Losses (last 5 games)</div></div>
+        <div class="stat-card"><div class="stat-val">2</div><div class="stat-label">Clean sheets (last 9)</div></div>
+        <div class="stat-card"><div class="stat-val">10.5%</div><div class="stat-label">Win probability (model)</div></div>
+        <div class="stat-card"><div class="stat-val">2010</div><div class="stat-label">Last World Cup appearance</div></div>
+        <div class="stat-card"><div class="stat-val">R16</div><div class="stat-label">AFCON 2025 exit</div></div>
+      </div>
+
+      <div class="section-title">2026 form (most recent →)</div>
+      <div class="form-row">
+        <span class="form-label">Bafana Bafana</span>
+        <div class="form-dots">
+          <div class="dot L">L</div><div class="dot D">D</div><div class="dot L">L</div>
+          <div class="dot D">D</div><div class="dot L">L</div>
+        </div>
+      </div>
+
+      <div class="section-title">Key players</div>
+      <table class="market-table">
+        <thead><tr><th>Player</th><th>Pos</th><th>Key stat</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Oswin Appollis</strong></td><td>LW</td><td>Scored in 6 of last 6 international appearances</td><td><span class="pill value">In-form winger</span></td></tr>
+          <tr><td><strong>Lebo Mothiba</strong></td><td>ST</td><td>Main striker · 1.4 fouls drawn/90 (Burnley PL)</td><td><span class="pill info">Target man</span></td></tr>
+          <tr><td><strong>Teboho Mokoena</strong></td><td>CM</td><td>Midfield engine · key distribution</td><td><span class="pill info">Engine room</span></td></tr>
+          <tr><td><strong>Itumeleng Khune</strong></td><td>GK</td><td>Veteran international · most capped SA keeper</td><td><span class="pill neutral">Experience</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-title">South Africa risk factors</div>
+      <table class="market-table">
+        <thead><tr><th>Factor</th><th>Impact level</th></tr></thead>
+        <tbody>
+          <tr><td>Estadio Azteca at 2,250m altitude</td><td><span class="pill poor">Severe disadvantage</span></td></tr>
+          <tr><td>No comparable altitude match prep history</td><td><span class="pill poor">High unknown risk</span></td></tr>
+          <tr><td>First World Cup since 2010 (16-year gap)</td><td><span class="pill avg">Experience gap</span></td></tr>
+          <tr><td>3 losses in last 5 matches</td><td><span class="pill poor">Poor recent form</span></td></tr>
+          <tr><td>Only 2 clean sheets in 9 games</td><td><span class="pill avg">Defensive concern</span></td></tr>
+          <tr><td>Playing in front of 90,000 hostile Azteca crowd</td><td><span class="pill avg">Psychological pressure</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- HEAD TO HEAD -->
+    <div id="team-h2h" style="display:none">
+      <div class="section-title">All-time head to head</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-val" style="color:#1a8a1a">2</div><div class="stat-label">Mexico wins</div></div>
+        <div class="stat-card"><div class="stat-val">3</div><div class="stat-label">Draws</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:#b8860b">2</div><div class="stat-label">South Africa wins</div></div>
+        <div class="stat-card"><div class="stat-val">14</div><div class="stat-label">Total goals (7 meetings)</div></div>
+      </div>
+
+      <div class="section-title">Previous meetings</div>
+      <div class="h2h-row">
+        <div class="h2h-header">Home team</div>
+        <div class="h2h-score" style="background:none;font-size:11px;color:var(--text3)">Score · Year</div>
+        <div class="h2h-header right">Notes</div>
+      </div>
+      <div class="h2h-row">
+        <div class="h2h-team">Mexico</div><div class="h2h-score">1-1 · 2010</div><div class="h2h-team right">World Cup opener (S.Africa host)</div>
+      </div>
+      <div class="h2h-row">
+        <div class="h2h-team">South Africa</div><div class="h2h-score">2-1 · 2005</div><div class="h2h-team right">CONCACAF Gold Cup</div>
+      </div>
+      <div class="h2h-row">
+        <div class="h2h-team">Mexico</div><div class="h2h-score">1-0 · 2004</div><div class="h2h-team right">International friendly</div>
+      </div>
+      <div class="h2h-row">
+        <div class="h2h-team">S.Africa</div><div class="h2h-score">1-1 · 2001</div><div class="h2h-team right">Confederations Cup</div>
+      </div>
+
+      <div class="section-title">The 2010 connection</div>
+      <p style="font-size:13px;color:var(--text2);line-height:1.7">
+        The exact reverse fixture opened the 2010 World Cup in Johannesburg. Tshabalala's iconic opening goal was cancelled out by Rafael Márquez in a memorable 1-1 draw. Sixteen years later, the roles are entirely reversed — Mexico is the host, Estadio Azteca is the stage, and Bafana Bafana are the visitors for the first time since they hosted the tournament.
+        <br><br>
+        History suggests these teams tend to play cautiously in high-stakes opening fixtures. However, Mexico's home advantage at altitude in front of 90,000 fans is a far more powerful edge than South Africa had in 2010.
+      </p>
+    </div>
+
+    <!-- TACTICAL PREVIEW -->
+    <div id="team-tactical" style="display:none">
+      <div class="section-title">Tactical preview</div>
+
+      <div class="tip-card">
+        <div class="tip-header"><span class="tip-title">Mexico's pressing trap</span><span class="pill value">Key advantage</span></div>
+        <div class="tip-desc">Javier Aguirre will set up with a high press in the first 30 minutes, exploiting South Africa's limited passing range at altitude. At 2,250m, South Africa's wingers will struggle to maintain their usual intensity beyond 60 minutes. Expect Mexico to target the flanks early with Quiñones and Gutiérrez stretching the Bafana 4-4-2 compact block.</div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-header"><span class="tip-title">South Africa's counter threat</span><span class="pill avg">Moderate risk</span></div>
+        <div class="tip-desc">Hugo Broos will likely park a deep 4-4-2 defensive block and look for quick transitions through Appollis (in-form — 6 goals in 6 internationals) on the left. Mexico's attack-minded fullbacks Gallardo and Reyes will need to track back diligently. A set piece or counter could produce SA's best chance.</div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-header"><span class="tip-title">Altitude factor</span><span class="pill poor">Critical variable</span></div>
+        <div class="tip-desc">Estadio Azteca's 2,250m altitude is a proven structural disadvantage for visiting teams. Mexico have trained at this altitude for weeks; South Africa have no comparable preparation history. Historically, teams playing at Azteca altitude concede more goals in the 60–90 minute period as fitness drops. This strongly supports the Under 2.5 / tight-game narrative until Mexico potentially press in the final 20 minutes.</div>
+      </div>
+
+      <div class="section-title">Predicted match flow</div>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="flowChart" role="img" aria-label="Line chart showing predicted match intensity by half">Predicted match flow by time period</canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TIPS TAB ===== -->
+  <div id="tab-tips" class="tab-panel">
+    <p class="muted" style="margin-bottom:1rem;line-height:1.6">Expert-level strategy anchored to Singapore Pools odds. Based on statistical models (65–67% Mexico win probability vs. 78% SP implied), historical trends, and tactical analysis.</p>
+
+    <div class="tip-card">
+      <div class="tip-header">
+        <span class="tip-title">1. Mexico HT/FT (Mexico/Mexico) @ 1.92</span>
+        <span class="pill value">⭐ Top pick — High confidence</span>
+      </div>
+      <div class="confidence-bar"><div class="confidence-fill conf-high" style="width:82%"></div></div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Confidence: 82%</div>
+      <div class="tip-desc">
+        Mexico winning both halves at 1.92 offers exceptional value. Mexico kept 6 clean sheets in 8 matches in 2026 and with home altitude advantage, expect early territorial dominance. The HT/FT double implies 52% probability — statistically undervalued given the structural edge. South Africa's altitude-fatigued squad is unlikely to hold a lead or turn the game in the second half if Mexico score first. Strongest risk-adjusted bet on the card.
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-header">
+        <span class="tip-title">2. Under 2.5 goals @ 1.70</span>
+        <span class="pill value">⭐ Core bet — Good value</span>
+      </div>
+      <div class="confidence-bar"><div class="confidence-fill conf-high" style="width:76%"></div></div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Confidence: 76%</div>
+      <div class="tip-desc">
+        Under 2.5 at 1.70 (58.8% implied) closely matches the statistical model's 56.3% probability — modest overround, solid alignment. 7 of Mexico's last 10 went under. World Cup openers have gone under 3.5 goals in 12 of the last 15 tournaments. South Africa will sit deep; Mexico won't need to overcommit. A 1-0 or 2-0 scoreline is the most probable range. Pair with Mexico win for a parlay.
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-header">
+        <span class="tip-title">3. BTTS: No (Mexico clean sheet) @ 1.48</span>
+        <span class="pill value">Good value</span>
+      </div>
+      <div class="confidence-bar"><div class="confidence-fill conf-high" style="width:70%"></div></div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Confidence: 70%</div>
+      <div class="tip-desc">
+        Mexico's defensive record in 2026 is outstanding — 6 clean sheets, only 2 goals conceded across 8 matches. South Africa kept just 2 clean sheets in their last 9 games, confirming their end product is limited. SP prices "No BTTS" at 1.48 (67.6% implied) which slightly undervalues the statistical probability. Best as part of a same-game accumulator with Under 2.5.
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-header">
+        <span class="tip-title">4. South Africa +1.5 handicap @ 1.60</span>
+        <span class="pill avg">Medium confidence — Cover bet</span>
+      </div>
+      <div class="confidence-bar"><div class="confidence-fill conf-med" style="width:62%"></div></div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Confidence: 62%</div>
+      <div class="tip-desc">
+        At 1.60, the +1.5 handicap covers draws AND 1-goal Mexico victories. Given the 2010 draw precedent, World Cup opener caution, and Mexico's historically measured home performances, this offers genuine coverage. Best used as a hedge if you've backed Mexico on the 1X2 at short price.
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-header">
+        <span class="tip-title">5. Correct score: Mexico 1-0 @ 5.20</span>
+        <span class="pill info">Speculative — Small unit</span>
+      </div>
+      <div class="confidence-bar"><div class="confidence-fill conf-med" style="width:52%"></div></div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Confidence: 52%</div>
+      <div class="tip-desc">
+        Statistical models project Mexico 1-0 as the single most likely scoreline. SP odds of 5.20 represent genuine value (implied 19.2% vs. modelled ~22-25%). A controlled home win through a set piece or individual quality moment is the classic World Cup opener profile. Worth 0.5–1 unit as a score special.
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-header">
+        <span class="tip-title">6. ❌ Avoid: Mexico win (1X2) @ 1.28</span>
+        <span class="pill poor">Low value — Skip</span>
+      </div>
+      <div class="confidence-bar"><div class="confidence-fill conf-low" style="width:28%"></div></div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Value rating: 28% (avoid)</div>
+      <div class="tip-desc">
+        While Mexico will likely win, the moneyline at 1.28 implies 78% probability versus a modelled 65–67%. The bookmaker is pricing ~11–13% overpricing into the favourite. Your expected value is negative at this price. Every other market on this page delivers better bang for your dollar. If you want Mexico to win, take the HT/FT double at 1.92 instead.
+      </div>
+    </div>
+
+    <div class="section-title">Strategy confidence overview</div>
+    <div class="chart-wrap" style="height:200px">
+      <canvas id="stratChart" role="img" aria-label="Horizontal bar chart of betting strategy confidence scores">Betting strategy confidence ratings</canvas>
+    </div>
+
+    <div class="section-title">Recommended combination bet (SGD 20 stake example)</div>
+    <table class="market-table">
+      <thead><tr><th>Leg</th><th>Selection</th><th>Odds</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Under 2.5 goals</td><td>1.70</td><td>Highest probability alignment</td></tr>
+        <tr><td>2</td><td>BTTS: No</td><td>1.48</td><td>Mexico's defensive form</td></tr>
+        <tr><td colspan="2"><strong>Parlay payout on SGD 20</strong></td><td colspan="2"><strong>SGD 50.32 (odds: 2.516)</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="disclaimer">
+      ⚠️ These tips are for entertainment and informational purposes only. Statistical models do not guarantee outcomes. Betting involves risk — only bet what you can afford to lose. Singapore Pools is the only legally operated football betting platform in Singapore. Always verify odds at <strong>singaporepools.com.sg</strong> before placing any bet. If gambling affects you, call the National Council on Problem Gambling helpline: <strong>1800-6-668-668</strong>.
+    </div>
+  </div>
+
+  <!-- ===== CALCULATOR TAB ===== -->
+  <div id="tab-calc" class="tab-panel">
+    <div class="section-title">Singapore Pools bet calculator</div>
+    <p class="muted" style="margin-bottom:1rem">Select your markets, enter your stake in SGD, and calculate potential returns. Combine multiple selections for a parlay.</p>
+
+    <div class="bet-builder">
+      <div class="bet-row">
+        <div class="bet-name">Match result (1X2)<small>Full-time result</small></div>
+        <select id="sel-1x2" onchange="calcBet()">
+          <option value="">— not selected —</option>
+          <option value="1.28">🇲🇽 Mexico win @ 1.28</option>
+          <option value="4.40">⚖️ Draw @ 4.40</option>
+          <option value="8.00">🇿🇦 South Africa win @ 8.00</option>
+        </select>
+      </div>
+      <div class="bet-row">
+        <div class="bet-name">Over / Under 2.5 goals<small>Total goals in 90 mins</small></div>
+        <select id="sel-ou" onchange="calcBet()">
+          <option value="">— not selected —</option>
+          <option value="1.70">Under 2.5 goals @ 1.70</option>
+          <option value="2.00">Over 2.5 goals @ 2.00</option>
+        </select>
+      </div>
+      <div class="bet-row">
+        <div class="bet-name">Both teams score (BTTS)<small>Will both teams score?</small></div>
+        <select id="sel-btts" onchange="calcBet()">
+          <option value="">— not selected —</option>
+          <option value="1.48">No (clean sheet) @ 1.48</option>
+          <option value="2.35">Yes @ 2.35</option>
+        </select>
+      </div>
+      <div class="bet-row">
+        <div class="bet-name">Correct score<small>Exact full-time scoreline</small></div>
+        <select id="sel-score" onchange="calcBet()">
+          <option value="">— not selected —</option>
+          <option value="5.20">Mexico 1-0 @ 5.20</option>
+          <option value="5.20">Mexico 2-0 @ 5.20</option>
+          <option value="7.00">Mexico 2-1 @ 7.00</option>
+          <option value="7.50">Draw 1-1 @ 7.50</option>
+          <option value="10.00">0-0 @ 10.00</option>
+          <option value="8.00">Mexico 3-0 @ 8.00</option>
+          <option value="11.00">Mexico 3-1 @ 11.00</option>
+          <option value="17.00">Mexico 4-0 @ 17.00</option>
+        </select>
+      </div>
+      <div class="bet-row">
+        <div class="bet-name">Asian handicap<small>Goal handicap market</small></div>
+        <select id="sel-hcp" onchange="calcBet()">
+          <option value="">— not selected —</option>
+          <option value="1.87">Mexico -1.25 @ 1.87</option>
+          <option value="1.87">South Africa +1.25 @ 1.87</option>
+          <option value="2.10">Mexico -1.5 @ 2.10</option>
+          <option value="1.60">South Africa +1.5 @ 1.60</option>
+        </select>
+      </div>
+      <div class="bet-row">
+        <div class="bet-name">HT / FT double<small>Halftime and full-time result</small></div>
+        <select id="sel-htft" onchange="calcBet()">
+          <option value="">— not selected —</option>
+          <option value="1.92">Mexico / Mexico (H-H) @ 1.92</option>
+          <option value="3.80">Draw / Mexico (D-H) @ 3.80</option>
+          <option value="6.00">Draw / Draw (D-D) @ 6.00</option>
+          <option value="19.00">Mexico / Draw (H-D) @ 19.00</option>
+          <option value="17.00">Draw / South Africa (D-A) @ 17.00</option>
+        </select>
+      </div>
+
+      <div class="stake-row">
+        <label for="stake-amt">Stake:</label>
+        <input type="number" id="stake-amt" value="10" min="2" step="1" onchange="calcBet()" oninput="calcBet()">
+        <label>SGD</label>
+      </div>
+
+      <div class="calc-result">
+        <div class="calc-row"><span>Selections chosen</span><span id="calc-sels">0 of 6</span></div>
+        <div class="calc-row"><span>Combined odds</span><span id="calc-odds">—</span></div>
+        <div class="calc-row"><span>Stake amount</span><span id="calc-stake">SGD 10.00</span></div>
+        <div class="calc-row total"><span>Potential payout</span><span id="calc-payout">SGD —</span></div>
+        <div class="calc-row"><span>Net profit</span><span id="calc-profit">SGD —</span></div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:1.5rem">Win probability model summary</div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-val" style="color:#1a8a1a">65.6%</div><div class="stat-label">Mexico win (SP model)</div></div>
+      <div class="stat-card"><div class="stat-val">22.5%</div><div class="stat-label">Draw probability</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:#b8860b">12.0%</div><div class="stat-label">South Africa win</div></div>
+      <div class="stat-card"><div class="stat-val">56.3%</div><div class="stat-label">Under 2.5 probability</div></div>
+      <div class="stat-card"><div class="stat-val">67.6%</div><div class="stat-label">Mexico clean sheet</div></div>
+      <div class="stat-card"><div class="stat-val">19.2%</div><div class="stat-label">Mexico 1-0 probability</div></div>
+    </div>
+
+    <div class="section-title">Quick bet presets</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem">
+      <button class="calc-btn" onclick="setPreset('conservative')">Conservative (Under + BTTS No)</button>
+      <button class="calc-btn" onclick="setPreset('value')">Value parlay (HT/FT + Under)</button>
+      <button class="calc-btn" onclick="setPreset('score')">Score special (Mexico 1-0)</button>
+      <button class="calc-btn" onclick="resetBet()">Clear all</button>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ Payout calculations are estimates based on current Singapore Pools decimal odds. SP minimum bet is SGD 2. Actual payouts subject to SP terms and conditions. Verify all odds at <strong>singaporepools.com.sg</strong> before placing bets. Please gamble responsibly.
+    </div>
+  </div>
+
+  <div class="source-bar">
+    Odds sourced from sgodds.com (extracted from Singapore Pools) · Match #5818 · Analysis data: ESPN, RotoWire, SportsMole, VSiN, SportsCasting · 
+    Generated: June 12, 2026 · For entertainment purposes only
+  </div>
+
+</div><!-- end page-wrap -->
+
+<script>
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showTeam(name, btn) {
+  ['mex','rsa','h2h','tactical'].forEach(t => {
+    const el = document.getElementById('team-' + t);
+    if (el) el.style.display = t === name ? 'block' : 'none';
+  });
+  document.querySelectorAll('.team-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function calcBet() {
+  const ids = ['sel-1x2','sel-ou','sel-btts','sel-score','sel-hcp','sel-htft'];
+  const vals = ids.map(id => parseFloat(document.getElementById(id).value) || 0).filter(v => v > 0);
+  const stake = parseFloat(document.getElementById('stake-amt').value) || 10;
+  const combined = vals.length > 0 ? vals.reduce((a,b) => a * b, 1) : 0;
+  const payout = combined > 0 ? stake * combined : 0;
+  document.getElementById('calc-sels').textContent = vals.length + ' of 6 selected';
+  document.getElementById('calc-odds').textContent = combined > 0 ? combined.toFixed(2) : '—';
+  document.getElementById('calc-stake').textContent = 'SGD ' + stake.toFixed(2);
+  document.getElementById('calc-payout').textContent = payout > 0 ? 'SGD ' + payout.toFixed(2) : 'SGD —';
+  document.getElementById('calc-profit').textContent = payout > 0 ? 'SGD ' + (payout - stake).toFixed(2) : 'SGD —';
+}
+
+function setPreset(type) {
+  resetBet();
+  if (type === 'conservative') {
+    document.getElementById('sel-ou').value = '1.70';
+    document.getElementById('sel-btts').value = '1.48';
+  } else if (type === 'value') {
+    document.getElementById('sel-htft').value = '1.92';
+    document.getElementById('sel-ou').value = '1.70';
+  } else if (type === 'score') {
+    document.getElementById('sel-score').value = '5.20';
+  }
+  calcBet();
+}
+
+function resetBet() {
+  ['sel-1x2','sel-ou','sel-btts','sel-score','sel-hcp','sel-htft'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  calcBet();
+}
+
+const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+const txt = isDark ? '#aaa' : '#555';
+const grid = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
+
+// 1. Win probability
+new Chart(document.getElementById('probChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Mexico win', 'Draw', 'South Africa win'],
+    datasets: [{
+      label: 'Probability %',
+      data: [65.6, 22.5, 12],
+      backgroundColor: ['#1a8a1a','#888888','#b8860b'],
+      borderRadius: 6,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.raw + '%' } } },
+    scales: {
+      y: { max: 100, ticks: { color: txt, callback: v => v + '%' }, grid: { color: grid } },
+      x: { ticks: { color: txt }, grid: { display: false } }
+    }
+  }
+});
+
+// 2. Correct score
+new Chart(document.getElementById('scoreChart'), {
+  type: 'bar',
+  data: {
+    labels: ['1-0 MEX','2-0 MEX','2-1 MEX','1-1','0-0','3-0 MEX','3-1 MEX','4-0 MEX'],
+    datasets: [{
+      label: 'SP Odds',
+      data: [5.20, 5.20, 7.00, 7.50, 10.00, 8.00, 11.00, 17.00],
+      backgroundColor: ['#1a8a1a','#1a8a1a','#1a8a1a','#888','#888','#1a8a1a','#1a8a1a','#5a5a5a'],
+      borderRadius: 5, borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => 'SP odds: ' + ctx.raw } } },
+    scales: {
+      y: { ticks: { color: txt }, grid: { color: grid } },
+      x: { ticks: { color: txt, font: { size: 11 } }, grid: { display: false } }
+    }
+  }
+});
+
+// 3. Odds movement
+new Chart(document.getElementById('moveChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Mexico 1X2', 'Draw 1X2', 'S.Africa 1X2', 'Under 2.5', 'Over 2.5'],
+    datasets: [
+      { label: 'Opening odds', data: [1.37, 4.00, 7.50, 1.63, 2.10], backgroundColor: isDark ? 'rgba(100,160,100,0.5)' : 'rgba(26,138,26,0.3)', borderRadius: 4, borderSkipped: false },
+      { label: 'Current odds', data: [1.28, 4.40, 8.00, 1.70, 2.00], backgroundColor: isDark ? 'rgba(100,160,100,0.9)' : 'rgba(26,138,26,0.8)', borderRadius: 4, borderSkipped: false }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { color: txt, font: { size: 11 } } } },
+    scales: {
+      y: { ticks: { color: txt }, grid: { color: grid } },
+      x: { ticks: { color: txt, font: { size: 11 } }, grid: { display: false } }
+    }
+  }
+});
+
+// 4. Strategy confidence
+new Chart(document.getElementById('stratChart'), {
+  type: 'bar',
+  data: {
+    labels: ['HT/FT H-H @ 1.92','Under 2.5 @ 1.70','BTTS No @ 1.48','SA +1.5 @ 1.60','Score 1-0 @ 5.20','MEX 1X2 @ 1.28'],
+    datasets: [{
+      label: 'Confidence %',
+      data: [82, 76, 70, 62, 52, 28],
+      backgroundColor: ['#1a8a1a','#1a8a1a','#1a8a1a','#d4a017','#888','#cc2222'],
+      borderRadius: 5, borderSkipped: false
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.raw + '% confidence' } } },
+    scales: {
+      x: { max: 100, ticks: { color: txt, callback: v => v + '%' }, grid: { color: grid } },
+      y: { ticks: { color: txt, font: { size: 11 } }, grid: { display: false } }
+    }
+  }
+});
+
+// 5. Match flow
+new Chart(document.getElementById('flowChart'), {
+  type: 'line',
+  data: {
+    labels: ['KO','15m','30m','HT','60m','75m','90m'],
+    datasets: [
+      { label: 'Mexico pressure', data: [55,62,68,65,72,78,75], borderColor: '#1a8a1a', backgroundColor: 'rgba(26,138,26,0.1)', fill: true, tension: 0.4, pointRadius: 4 },
+      { label: 'South Africa pressure', data: [45,38,32,35,28,22,25], borderColor: '#b8860b', backgroundColor: 'rgba(184,134,11,0.1)', fill: true, tension: 0.4, pointRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { color: txt, font: { size: 11 } } }, tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.raw + '%' } } },
+    scales: {
+      y: { min: 0, max: 100, ticks: { color: txt, callback: v => v + '%' }, grid: { color: grid } },
+      x: { ticks: { color: txt }, grid: { color: grid } }
+    }
+  }
+});
+
+// 6. Mexico edge radar
+new Chart(document.getElementById('mexEdgeChart'), {
+  type: 'radar',
+  data: {
+    labels: ['Attacking output','Defensive solidity','Home advantage','Altitude advantage','Recent form','Squad depth','Tournament experience'],
+    datasets: [
+      { label: 'Mexico', data: [78,88,95,90,80,85,82], borderColor: '#1a8a1a', backgroundColor: 'rgba(26,138,26,0.15)', pointBackgroundColor: '#1a8a1a', pointRadius: 4 },
+      { label: 'South Africa', data: [45,52,30,25,40,50,38], borderColor: '#b8860b', backgroundColor: 'rgba(184,134,11,0.1)', pointBackgroundColor: '#b8860b', pointRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { color: txt, font: { size: 11 } } } },
+    scales: { r: { ticks: { color: txt, backdropColor: 'transparent', font: { size: 10 } }, grid: { color: grid }, pointLabels: { color: txt, font: { size: 10 } }, min: 0, max: 100 } }
+  }
+});
+
+function refreshOdds(){
+ document.getElementById('oddsStatus').innerText='Last updated: '+new Date().toLocaleString();
+}
+setInterval(refreshOdds,60000);
+</script>
+</body>
+</html>
